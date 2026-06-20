@@ -34,8 +34,9 @@ if ($this->validate($rules)) {
           if ($dataUser) {
 	if (password_verify($password, $dataUser['password'])) {
                     session()->set([
-                        'username' => $dataUser['username'],
-                        'role' => $dataUser['role'],
+                        'username'   => $dataUser['username'],
+                        'role'       => $dataUser['role'],
+                        'foto'       => $dataUser['foto'] ?? null,
                         'isLoggedIn' => TRUE
                     ]);
 

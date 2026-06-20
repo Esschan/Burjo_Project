@@ -8,18 +8,48 @@ class UserSeeder extends Seeder
 {
     public function run()
     {
-        $faker = \Faker\Factory::create('id_ID');
+        $data = [
+            // ===== ADMIN =====
+            [
+                'username'   => 'admin',
+                'email'      => 'admin@myburjo.com',
+                'password'   => password_hash('admin123', PASSWORD_DEFAULT),
+                'role'       => 'admin',
+                'created_at' => date('Y-m-d H:i:s'),
+            ],
+            [
+                'username'   => 'burjo_admin',
+                'email'      => 'burjoadmin@myburjo.com',
+                'password'   => password_hash('admin123', PASSWORD_DEFAULT),
+                'role'       => 'admin',
+                'created_at' => date('Y-m-d H:i:s'),
+            ],
+            // ===== GUEST / USER =====
+            [
+                'username'   => 'budi',
+                'email'      => 'budi@gmail.com',
+                'password'   => password_hash('user1234', PASSWORD_DEFAULT),
+                'role'       => 'guest',
+                'created_at' => date('Y-m-d H:i:s'),
+            ],
+            [
+                'username'   => 'siti',
+                'email'      => 'siti@gmail.com',
+                'password'   => password_hash('user1234', PASSWORD_DEFAULT),
+                'role'       => 'guest',
+                'created_at' => date('Y-m-d H:i:s'),
+            ],
+            [
+                'username'   => 'andi',
+                'email'      => 'andi@gmail.com',
+                'password'   => password_hash('user1234', PASSWORD_DEFAULT),
+                'role'       => 'guest',
+                'created_at' => date('Y-m-d H:i:s'),
+            ],
+        ];
 
-        for ($i = 0; $i < 10; $i++) {
-            $data = [
-                'username' => $faker->userName,
-                'email' => $faker->email,
-                'password' => password_hash('1234567', PASSWORD_DEFAULT),
-                'role' => $faker->randomElement(['admin', 'guest']),
-                'created_at' => date("Y-m-d H:i:s"),
-            ];
-            //print_r($data);
-            $this->db->table('user')->insert($data);
+        foreach ($data as $item) {
+            $this->db->table('user')->insert($item);
         }
     }
 }

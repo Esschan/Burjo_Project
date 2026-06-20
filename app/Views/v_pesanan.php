@@ -77,7 +77,7 @@
 <!-- Tabel Pesanan -->
 <?php if (empty($pesanan)): ?>
   <div class="text-center py-5 text-muted">
-    <i class="bi bi-inbox" style="font-size:4rem;"></i>
+    <i class="bi bi-x-circle" style="font-size:4rem; color: var(--burjo-coral);"></i>
     <p class="mt-3">Belum ada pesanan masuk.</p>
   </div>
 <?php else: ?>

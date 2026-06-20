@@ -41,3 +41,9 @@ $routes->group('pesanan', ['filter' => 'auth'], function ($routes) {
     $routes->get('detail/(:num)', 'PesananController::detail/$1');
     $routes->get('status/(:num)/(:num)', 'PesananController::updateStatus/$1/$2');
 });
+
+// Profile admin
+$routes->group('profile', ['filter' => 'auth'], function ($routes) {
+    $routes->get('', 'ProfileController::index');
+    $routes->post('update', 'ProfileController::update');
+});
