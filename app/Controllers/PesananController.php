@@ -67,12 +67,51 @@ class PesananController extends BaseController
             return redirect()->to('pesanan')->with('error', 'Status tidak valid.');
         }
 
+        $current = $this->db->table('transaction')->where('id', $id)->get()->getRowArray();
+        if (!$current) {
+            return redirect()->to('pesanan')->with('error', 'Pesanan tidak ditemukan.');
+        }
+        
+        if ($current['status'] == $status) {
+            return redirect()->to('pesanan/detail/' . $id)->with('success', 'Status pesanan tidak berubah.');
+        }
+
+        $this->db->transStart();
+
         $this->db->table('transaction')
             ->where('id', $id)
             ->update([
                 'status'     => $status,
                 'updated_at' => date('Y-m-d H:i:s'),
             ]);
+
+        // Jika dibatalkan, kembalikan stok
+        if ($status == 3 && $current['status'] != 3) {
+            $details = $this->db->table('transaction_detail')->where('transaction_id', $id)->get()->getResultArray();
+            foreach ($details as $d) {
+                $this->db->table('product')
+                    ->set('jumlah', "jumlah + {$d['jumlah']}", false)
+                    ->where('id', $d['product_id'])
+                    ->update();
+            }
+        }
+
+        // Jika batal di-unbatal, kurangi stok lagi (opsional tapi baik)
+        if ($current['status'] == 3 && $status != 3) {
+            $details = $this->db->table('transaction_detail')->where('transaction_id', $id)->get()->getResultArray();
+            foreach ($details as $d) {
+                $this->db->table('product')
+                    ->set('jumlah', "jumlah - {$d['jumlah']}", false)
+                    ->where('id', $d['product_id'])
+                    ->update();
+            }
+        }
+
+        $this->db->transComplete();
+
+        if ($this->db->transStatus() === false) {
+            return redirect()->to('pesanan/detail/' . $id)->with('error', 'Gagal memperbarui status.');
+        }
 
         return redirect()->to('pesanan/detail/' . $id)->with('success', 'Status pesanan diperbarui.');
     }

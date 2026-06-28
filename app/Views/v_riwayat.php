@@ -40,7 +40,7 @@
 </style>
 
 <div class="section-title-bar">
-  <h5 class="mb-0 fw-bold">Riwayat Pesanan Saya</h5>
+  <h5 class="mb-0 fw-bold"><?= session()->get('role') === 'admin' ? 'Riwayat' : 'Pesanan Saya Hari Ini' ?></h5>
   <small class="text-muted"><?= count($pesanan) ?> pesanan</small>
 </div>
 
@@ -50,7 +50,7 @@
 
 <?php if (empty($pesanan)): ?>
   <div class="text-center py-5 text-muted">
-    <i class="bi bi-clock-history" style="font-size:4rem; color: var(--burjo-coral);"></i>
+    <i class="bi bi-receipt" style="font-size:4rem; color: var(--burjo-coral);"></i>
     <p class="mt-3">Belum ada pesanan. Yuk pesan sekarang!</p>
     <a href="<?= base_url('/') ?>" class="btn btn-detail px-4">Lihat Menu</a>
   </div>

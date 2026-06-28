@@ -21,6 +21,7 @@ class RiwayatController extends BaseController
         $pesanan = $this->db->table('transaction')
             ->where('username', $username)
             ->where('deleted_at IS NULL')
+            ->where('DATE(created_at)', date('Y-m-d'))
             ->orderBy('created_at', 'DESC')
             ->get()
             ->getResultArray();

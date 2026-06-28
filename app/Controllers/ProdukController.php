@@ -4,8 +4,8 @@ namespace App\Controllers;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
-
 use App\Models\ProductModel;
+use Dompdf\Dompdf;
 
 class ProdukController extends BaseController
 {
@@ -25,9 +25,21 @@ function __construct()
     'products' => $this->productModel->findAll()
 ]);
  }
- public function create()
+public function create()
 {
     $dataFoto = $this->request->getFile('foto');
+
+    if ($dataFoto && $dataFoto->isValid()) {
+        $validationRule = [
+            'foto' => [
+                'rules' => 'is_image[foto]|mime_in[foto,image/jpg,image/jpeg,image/png,image/webp]|max_size[foto,4096]',
+            ],
+        ];
+
+        if (!$this->validate($validationRule)) {
+            return redirect('produk')->with('error', 'File harus berupa gambar (Max 4MB, format JPG/PNG/WEBP).');
+        }
+    }
 
     $dataForm = [
         'nama' => $this->request->getPost('nama'),
@@ -35,7 +47,7 @@ function __construct()
         'jumlah' => $this->request->getPost('jumlah') 
     ];
 
-    if ($dataFoto->isValid()) {
+    if ($dataFoto && $dataFoto->isValid()) {
         $fileName = $dataFoto->getRandomName(); 
         $dataFoto->move('img/', $fileName);
         
@@ -58,13 +70,23 @@ public function edit($id)
     ];
 
     if ($this->request->getPost('check') == 1) {
-        if ($dataProduk['foto'] != '' and file_exists("img/" . $dataProduk['foto'] . "")) {
-            unlink("img/" . $dataProduk['foto']);
-        }
-
         $dataFoto = $this->request->getFile('foto');
 
-        if ($dataFoto->isValid()) {
+        if ($dataFoto && $dataFoto->isValid()) {
+            $validationRule = [
+                'foto' => [
+                    'rules' => 'is_image[foto]|mime_in[foto,image/jpg,image/jpeg,image/png,image/webp]|max_size[foto,4096]',
+                ],
+            ];
+
+            if (!$this->validate($validationRule)) {
+                return redirect('produk')->with('error', 'File harus berupa gambar (Max 4MB, format JPG/PNG/WEBP).');
+            }
+
+            if ($dataProduk['foto'] != '' and file_exists("img/" . $dataProduk['foto'])) {
+                unlink("img/" . $dataProduk['foto']);
+            }
+
             $fileName = $dataFoto->getRandomName();
             $dataFoto->move('img/', $fileName);
             
@@ -80,9 +102,41 @@ public function edit($id)
 public function delete($id)
 {
     $dataProduk = $this->productModel->find($id);
+    
+    if ($dataProduk && $dataProduk['foto'] != '' && file_exists("img/" . $dataProduk['foto'])) {
+        unlink("img/" . $dataProduk['foto']);
+    }
+
     $this->productModel->delete($id);
 
     return redirect('produk')->with('success', 'Data Berhasil Dihapus');
+}
+
+public function download()
+{
+    // Ambil data produk dari database
+    $products = $this->productModel->findAll();
+
+    // Render view menjadi HTML
+    $html = view('produk/download_pdf', ['products' => $products]);
+
+    // Nama file PDF
+    $filename = date('Y-m-d-H-i-s') . '-produk.pdf';
+
+    // Inisialisasi Dompdf
+    $dompdf = new Dompdf();
+
+    // Load HTML ke Dompdf
+    $dompdf->loadHtml($html);
+
+    // Setting ukuran kertas dan orientasi
+    $dompdf->setPaper('A4', 'portrait');
+
+    // Generate PDF
+    $dompdf->render();
+
+    // Download PDF
+    $dompdf->stream($filename, ['Attachment' => true]);
 }
 
 }

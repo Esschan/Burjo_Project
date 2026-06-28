@@ -123,11 +123,12 @@
               </tr>
             </thead>
             <tbody>
-              <?php foreach ($keranjang as $id => $item): ?>
+              <?php foreach ($keranjang as $rowid => $item): ?>
               <tr>
                 <td class="ps-3">
-                  <?php if (!empty($item['foto'])): ?>
-                    <img src="<?= base_url('img/' . $item['foto']) ?>" class="keranjang-img" alt="<?= esc($item['nama']) ?>">
+                  <?php $foto = $item['options']['foto'] ?? ''; ?>
+                  <?php if (!empty($foto)): ?>
+                    <img src="<?= base_url('img/' . $foto) ?>" class="keranjang-img" alt="<?= esc($item['name']) ?>">
                   <?php else: ?>
                     <div class="keranjang-img bg-light d-flex align-items-center justify-content-center rounded">
                       <i class="bi bi-image text-secondary"></i>
@@ -135,19 +136,19 @@
                   <?php endif; ?>
                 </td>
                 <td>
-                  <div class="fw-semibold"><?= esc($item['nama']) ?></div>
-                  <small class="text-muted">Rp <?= number_format($item['harga'], 0, ',', '.') ?></small>
+                  <div class="fw-semibold"><?= esc($item['name']) ?></div>
+                  <small class="text-muted">Rp <?= number_format($item['price'], 0, ',', '.') ?></small>
                 </td>
                 <td class="text-center">
-                  <a href="<?= base_url('keranjang/kurang/' . $id) ?>" class="btn btn-outline-secondary btn-qty">−</a>
+                  <a href="<?= base_url('keranjang/kurang/' . $rowid) ?>" class="btn btn-outline-secondary btn-qty">−</a>
                   <span class="qty-badge"><?= $item['qty'] ?></span>
-                  <a href="<?= base_url('keranjang/tambah/' . $id) ?>" class="btn btn-outline-secondary btn-qty">+</a>
+                  <a href="<?= base_url('keranjang/tambahqty/' . $rowid) ?>" class="btn btn-outline-secondary btn-qty">+</a>
                 </td>
                 <td class="text-end fw-semibold">
                   Rp <?= number_format($item['subtotal'], 0, ',', '.') ?>
                 </td>
                 <td class="pe-3 text-end">
-                  <a href="<?= base_url('keranjang/hapus/' . $id) ?>" class="btn btn-sm btn-outline-danger" title="Hapus">
+                  <a href="<?= base_url('keranjang/hapus/' . $rowid) ?>" class="btn btn-sm btn-outline-danger" title="Hapus">
                     <i class="bi bi-trash"></i>
                   </a>
                 </td>

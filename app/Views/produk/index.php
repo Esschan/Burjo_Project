@@ -39,6 +39,9 @@
 <button type="button" class="btn btn-tambah mb-3" data-bs-toggle="modal" data-bs-target="#addModal">
   <i class="bi bi-plus-circle me-1"></i>Tambah Produk
 </button>
+<a class="btn btn-success mb-3 ms-2" target="_blank" href="<?= base_url('produk/download') ?>">
+  <i class="bi bi-file-earmark-pdf me-1"></i>Download PDF
+</a>
 
 <div class="card border-0 shadow-sm">
   <div class="card-body p-0">

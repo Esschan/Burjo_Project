@@ -20,7 +20,7 @@
     <li class="nav-item">
       <a class="nav-link <?= (str_starts_with(uri_string(), 'riwayat')) ? '' : 'collapsed' ?>" href="<?= base_url('riwayat') ?>">
         <i class="bi bi-clock-history"></i>
-        <span>Riwayat Pesanan</span>
+        <span><?= session()->get('role') === 'admin' ? 'Riwayat' : 'Pesanan Saya' ?></span>
       </a>
     </li>
 

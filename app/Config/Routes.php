@@ -14,6 +14,7 @@ $routes->get('logout', 'AuthController::logout');
 
 $routes->group('produk', ['filter' => 'auth'], function ($routes) { 
     $routes->get('', 'ProdukController::index');
+    $routes->get('download', 'ProdukController::download');
     $routes->post('', 'ProdukController::create');
     $routes->post('edit/(:any)', 'ProdukController::edit/$1');
     $routes->get('delete/(:any)', 'ProdukController::delete/$1');
@@ -23,8 +24,9 @@ $routes->group('produk', ['filter' => 'auth'], function ($routes) {
 $routes->group('keranjang', ['filter' => 'auth'], function ($routes) {
     $routes->get('', 'TransaksiController::index');
     $routes->get('tambah/(:num)', 'TransaksiController::tambah/$1');
-    $routes->get('kurang/(:num)', 'TransaksiController::kurang/$1');
-    $routes->get('hapus/(:num)', 'TransaksiController::hapus/$1');
+    $routes->get('tambahqty/(:any)', 'TransaksiController::tambahQty/$1');
+    $routes->get('kurang/(:any)', 'TransaksiController::kurang/$1');
+    $routes->get('hapus/(:any)', 'TransaksiController::hapus/$1');
     $routes->get('kosongkan', 'TransaksiController::kosongkan');
     $routes->post('checkout', 'TransaksiController::checkout');
 });
