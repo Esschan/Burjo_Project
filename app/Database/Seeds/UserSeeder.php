@@ -11,38 +11,38 @@ class UserSeeder extends Seeder
         $data = [
             // ===== ADMIN =====
             [
-                'username'   => 'admin',
+                'username'   => 'admin_utama',
                 'email'      => 'admin@myburjo.com',
-                'password'   => password_hash('admin123', PASSWORD_DEFAULT),
+                'password'   => password_hash('1234567', PASSWORD_DEFAULT),
                 'role'       => 'admin',
                 'created_at' => date('Y-m-d H:i:s'),
             ],
             [
                 'username'   => 'burjo_admin',
                 'email'      => 'burjoadmin@myburjo.com',
-                'password'   => password_hash('admin123', PASSWORD_DEFAULT),
+                'password'   => password_hash('1234567', PASSWORD_DEFAULT),
                 'role'       => 'admin',
                 'created_at' => date('Y-m-d H:i:s'),
             ],
             // ===== GUEST / USER =====
             [
-                'username'   => 'budi',
+                'username'   => 'budi_user',
                 'email'      => 'budi@gmail.com',
-                'password'   => password_hash('user1234', PASSWORD_DEFAULT),
+                'password'   => password_hash('1234567', PASSWORD_DEFAULT),
                 'role'       => 'guest',
                 'created_at' => date('Y-m-d H:i:s'),
             ],
             [
-                'username'   => 'siti',
+                'username'   => 'siti_user',
                 'email'      => 'siti@gmail.com',
-                'password'   => password_hash('user1234', PASSWORD_DEFAULT),
+                'password'   => password_hash('1234567', PASSWORD_DEFAULT),
                 'role'       => 'guest',
                 'created_at' => date('Y-m-d H:i:s'),
             ],
             [
-                'username'   => 'andi',
+                'username'   => 'andi_user',
                 'email'      => 'andi@gmail.com',
-                'password'   => password_hash('user1234', PASSWORD_DEFAULT),
+                'password'   => password_hash('1234567', PASSWORD_DEFAULT),
                 'role'       => 'guest',
                 'created_at' => date('Y-m-d H:i:s'),
             ],
@@ -50,6 +50,25 @@ class UserSeeder extends Seeder
 
         foreach ($data as $item) {
             $this->db->table('user')->insert($item);
+        }
+
+        // ===== TAMBAHAN DATA FAKER (25 User) =====
+        $faker = \Faker\Factory::create('id_ID');
+        
+        for ($i = 0; $i < 25; $i++) {
+            // Memastikan username minimal 6 karakter
+            $username = $faker->unique()->userName;
+            if (strlen($username) < 6) {
+                $username .= $faker->randomNumber(3, true);
+            }
+
+            $this->db->table('user')->insert([
+                'username'   => $username,
+                'email'      => $faker->unique()->email,
+                'password'   => password_hash('1234567', PASSWORD_DEFAULT),
+                'role'       => $faker->randomElement(['admin', 'guest']),
+                'created_at' => date('Y-m-d H:i:s'),
+            ]);
         }
     }
 }
